@@ -801,7 +801,8 @@ function ymCell(v) {
   const m = /^(\d{4})[-./](\d{1,2})/.exec(String(v || '').trim());
   return m ? m[1] + '-' + ('0' + m[2]).slice(-2) : String(v || '').trim();
 }
-function addMonths(d, n) { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; }
+/** 월 가감. 1일로 맞춘 뒤 옮겨야 31일에 "지난 달"이 이번 달로 넘어가는 버그가 없음 (12/31 - 1개월 = 11/31 → 12/1) */
+function addMonths(d, n) { const x = new Date(d); x.setDate(1); x.setMonth(x.getMonth() + n); return x; }
 function fmt(d) { return d instanceof Date ? Utilities.formatDate(d, TZ, 'yyyy-MM-dd') : (d || ''); }
 function clearMonthRows(sh, ym, col) {
   const last = sh.getLastRow(); if (last < 2) return;
